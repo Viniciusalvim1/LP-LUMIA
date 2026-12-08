@@ -176,26 +176,30 @@ function CenaFundo() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       {/* ampliado a partir do topo: a cama desce para a base e sobra céu para o texto */}
-      <div className="absolute inset-0 origin-top scale-[1.4] sm:scale-[1.12]">
-        <Image
-          src="/videos/hero-noite-v3-poster.jpg"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          className="object-cover object-[50%_70%]"
-        />
+      {/* celular: vídeo vertical próprio (hero-mobile); do sm em diante, o horizontal.
+          O <source media> faz o navegador baixar só o vídeo da tela em que abriu. */}
+      <div className="absolute inset-0 sm:origin-top sm:scale-[1.12]">
+        <picture>
+          <source media="(min-width: 640px)" srcSet="/videos/hero-noite-v3-poster.jpg" />
+          <img
+            src="/videos/hero-mobile-v1-poster.jpg"
+            alt=""
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[65%_100%] sm:object-[50%_70%]"
+          />
+        </picture>
         <video
-          className="absolute inset-0 h-full w-full object-cover object-[50%_70%] motion-reduce:hidden"
+          className="absolute inset-0 h-full w-full object-cover object-[65%_100%] motion-reduce:hidden sm:object-[50%_70%]"
           autoPlay
           muted
           loop
           playsInline
           preload="auto"
-          poster="/videos/hero-noite-v3-poster.jpg"
         >
-          <source src="/videos/hero-noite-v3.webm" type="video/webm" />
-          <source src="/videos/hero-noite-v3.mp4" type="video/mp4" />
+          <source media="(min-width: 640px)" src="/videos/hero-noite-v3.webm" type="video/webm" />
+          <source media="(min-width: 640px)" src="/videos/hero-noite-v3.mp4" type="video/mp4" />
+          <source src="/videos/hero-mobile-v1.webm" type="video/webm" />
+          <source src="/videos/hero-mobile-v1.mp4" type="video/mp4" />
         </video>
       </div>
       {/* véus para o texto ler bem: topo (navbar), centro (título), parágrafo (sobre as luzes da cidade) e base (aba) */}
