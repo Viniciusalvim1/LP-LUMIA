@@ -5,6 +5,7 @@ import {
   motion,
   AnimatePresence,
   useMotionTemplate,
+  useMotionValue,
   useScroll,
   useSpring,
   useTransform,
@@ -83,13 +84,18 @@ interface Props {
   logoHref?: string;
   /** No hero, começa como barra completa e se transforma no pill ao rolar. */
   morphFromHero?: boolean;
+  /** Começa aberta (transparente, dentro do bloco do hero) e recolhe no
+   *  pill com uma animação assim que a pessoa rola; volta a abrir no topo. */
+  expandAtTop?: boolean;
 }
 
 export default function Navbar({
   links = DEFAULT_LINKS,
   logoHref = "/",
   morphFromHero = false,
+  expandAtTop = false,
 }: Props) {
+  const morph = morphFromHero || expandAtTop;
   const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
   const ctaDesktopRef = useRef<HTMLAnchorElement>(null);
@@ -98,26 +104,42 @@ export default function Navbar({
   const morphTarget = useTransform(scrollY, [0, 120], [0, 1], {
     clamp: true,
   });
-  const morphProgress = useSpring(morphTarget, {
-    stiffness: 260,
-    damping: 34,
-    mass: 0.34,
-    restDelta: 0.001,
-  });
+  // expandAtTop: não segue o scroll pixel a pixel. Vira 0 ou 1 e a mola
+  // anima a transição inteira (recolher no 1º scroll, abrir de volta no topo).
+  const toggled = useMotionValue(0);
+  const morphProgress = useSpring(
+    expandAtTop ? toggled : morphTarget,
+    expandAtTop
+      ? { stiffness: 170, damping: 26, mass: 0.6, restDelta: 0.001 }
+      : { stiffness: 260, damping: 34, mass: 0.34, restDelta: 0.001 },
+  );
+  useEffect(() => {
+    if (!expandAtTop) return;
+    const sync = () => toggled.set(window.scrollY > 4 ? 1 : 0);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, [expandAtTop, toggled]);
 
-  const desktopTop = useTransform(morphProgress, [0, 1], [0, 20]);
+  // inverso do progresso, para interpolar larguras com min() no CSS
+  const openShare = useTransform(morphProgress, (p) => 1 - p);
+
+  const desktopTop = useTransform(morphProgress, [0, 1], [expandAtTop ? 12 : 0, 20]);
   const desktopViewportWidth = useTransform(morphProgress, [0, 1], [100, 0]);
   const desktopFixedWidth = useTransform(morphProgress, [0, 1], [0, 760]);
-  const desktopWidth = useMotionTemplate`calc(${desktopViewportWidth}vw + ${desktopFixedWidth}px)`;
-  const desktopHeight = useTransform(morphProgress, [0, 1], [72, 58]);
-  const desktopRadius = useTransform(morphProgress, [0, 1], [0, 999]);
-  const desktopPaddingX = useTransform(morphProgress, [0, 1], [48, 12]);
+  // aberta = largura do bloco do hero (100% - 2×16px, até 1600px)
+  const desktopWidthOpen = useMotionTemplate`calc(min(100% - 32px, 1600px) * ${openShare} + ${desktopFixedWidth}px)`;
+  const desktopWidthHero = useMotionTemplate`calc(${desktopViewportWidth}vw + ${desktopFixedWidth}px)`;
+  const desktopWidth = expandAtTop ? desktopWidthOpen : desktopWidthHero;
+  const desktopHeight = useTransform(morphProgress, [0, 1], [expandAtTop ? 84 : 72, 58]);
+  const desktopRadius = useTransform(morphProgress, [0, 1], [expandAtTop ? 36 : 0, 999]);
+  const desktopPaddingX = useTransform(morphProgress, [0, 1], [expandAtTop ? 32 : 48, 12]);
 
-  const mobileTop = useTransform(morphProgress, [0, 1], [0, 16]);
-  const mobileInset = useTransform(morphProgress, [0, 1], [0, 32]);
+  const mobileTop = useTransform(morphProgress, [0, 1], [expandAtTop ? 12 : 0, 16]);
+  const mobileInset = useTransform(morphProgress, [0, 1], [expandAtTop ? 24 : 0, 32]);
   const mobileWidth = useMotionTemplate`calc(100vw - ${mobileInset}px)`;
-  const mobileHeight = useTransform(morphProgress, [0, 1], [66, 58]);
-  const mobileRadius = useTransform(morphProgress, [0, 1], [0, 999]);
+  const mobileHeight = useTransform(morphProgress, [0, 1], [expandAtTop ? 72 : 66, 58]);
+  const mobileRadius = useTransform(morphProgress, [0, 1], [expandAtTop ? 28 : 0, 999]);
   const mobilePaddingX = useTransform(morphProgress, [0, 1], [20, 16]);
 
   const heroSurfaceOpacity = useTransform(
@@ -178,10 +200,14 @@ export default function Navbar({
     boxShadow: s.shadow,
     transition: "background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease",
   };
-  const heroPillStyle: React.CSSProperties = {
-    ...pillStyle,
-    border: "none",
-    boxShadow: "none",
+  const heroPillStyle: React.CSSProperties = expandAtTop
+    ? { background: "transparent" } // o vidro vem da camada glassLayer, que aparece ao recolher
+    : { ...pillStyle, border: "none", boxShadow: "none" };
+  const glassLayer: React.CSSProperties = {
+    background: s.bg,
+    backdropFilter: "blur(28px) saturate(200%)",
+    WebkitBackdropFilter: "blur(28px) saturate(200%)",
+    transition: "background 0.35s ease",
   };
 
   return (
@@ -189,12 +215,12 @@ export default function Navbar({
       {/* ── Desktop: pill flutuante centrado ── */}
       <motion.header
         className={
-          morphFromHero
+          morph
             ? "fixed left-1/2 z-50 hidden w-full -translate-x-1/2 md:block"
             : "fixed top-5 left-1/2 z-50 hidden -translate-x-1/2 md:block"
         }
         style={
-          morphFromHero
+          morph
             ? { top: desktopTop, width: desktopWidth }
             : undefined
         }
@@ -204,12 +230,12 @@ export default function Navbar({
       >
         <motion.div
           className={
-            morphFromHero
+            morph
               ? "relative flex items-center overflow-hidden"
               : "relative flex items-center overflow-hidden rounded-full px-3 py-2.5"
           }
           style={
-            morphFromHero
+            morph
               ? {
                   ...heroPillStyle,
                   height: desktopHeight,
@@ -225,6 +251,13 @@ export default function Navbar({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[rgba(8,43,59,0.72)]"
               style={{ opacity: heroSurfaceOpacity }}
+            />
+          )}
+          {expandAtTop && (
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ ...glassLayer, opacity: compactChromeOpacity }}
             />
           )}
 
@@ -244,7 +277,7 @@ export default function Navbar({
                 className="rounded-xl object-cover transition-all duration-300"
                 style={{ width: 36, height: 36 }}
               />
-              {morphFromHero && (
+              {morph && (
                 <motion.span
                   className="block overflow-hidden whitespace-nowrap text-[22px] font-semibold lowercase"
                   style={{
@@ -305,7 +338,7 @@ export default function Navbar({
             </a>
           </div>
         </motion.div>
-        {morphFromHero && (
+        {morph && (
           <motion.span
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 w-full"
@@ -323,12 +356,12 @@ export default function Navbar({
       {/* ── Mobile: pill esticado ── */}
       <motion.header
         className={
-          morphFromHero
+          morph
             ? "fixed left-1/2 z-50 w-full -translate-x-1/2 md:hidden"
             : "fixed top-4 left-4 right-4 z-50 md:hidden"
         }
         style={
-          morphFromHero
+          morph
             ? { top: mobileTop, width: mobileWidth }
             : undefined
         }
@@ -338,12 +371,12 @@ export default function Navbar({
       >
         <motion.div
           className={
-            morphFromHero
+            morph
               ? "relative flex items-center justify-between overflow-hidden"
               : "relative flex items-center justify-between overflow-hidden rounded-full px-4 py-3"
           }
           style={
-            morphFromHero
+            morph
               ? {
                   ...heroPillStyle,
                   height: mobileHeight,
@@ -359,6 +392,13 @@ export default function Navbar({
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[rgba(8,43,59,0.72)]"
               style={{ opacity: heroSurfaceOpacity }}
+            />
+          )}
+          {expandAtTop && (
+            <motion.span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{ ...glassLayer, opacity: compactChromeOpacity }}
             />
           )}
 
@@ -419,7 +459,7 @@ export default function Navbar({
             </button>
           </div>
         </motion.div>
-        {morphFromHero && (
+        {morph && (
           <motion.span
             aria-hidden="true"
             className="pointer-events-none absolute left-0 top-0 w-full"
