@@ -27,7 +27,7 @@ const testimonials = [
   },
   {
     name: "Rafael",
-    role: "Parceiro Lumia",
+    role: "Clinescultural Savassi",
     quote:
       "Eu recomendo o sistema Lumia para quem deseja melhorar seus resultados",
     initials: "R",
