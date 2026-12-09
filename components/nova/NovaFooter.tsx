@@ -27,7 +27,6 @@ const COLS = [
     title: "Empresa",
     links: [
       { label: "Afiliados", href: "/afiliados" },
-      { label: "Parceiros", href: "/parceiros" },
     ],
   },
   {
