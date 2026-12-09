@@ -7,16 +7,25 @@ const COLS = [
   {
     title: "Produto",
     links: [
-      { label: "Como funciona", href: "#jornada" },
+      { label: "Como funciona", href: "/#jornada" },
       { label: "Funcionalidades", href: "/funcionalidades" },
       { label: "Planos", href: "/#planos" },
       { label: "Para clínicas de estética", href: "/sistema-para-clinica-de-estetica" },
     ],
   },
   {
-    title: "Empresa",
+    title: "Conteúdo",
     links: [
       { label: "Blog", href: "/blog" },
+      { label: "Guias completos", href: "/guias" },
+      { label: "Glossário", href: "/glossario" },
+      { label: "Calculadoras", href: "/calculadoras" },
+      { label: "Modelos e planilhas", href: "/modelos" },
+    ],
+  },
+  {
+    title: "Empresa",
+    links: [
       { label: "Afiliados", href: "/afiliados" },
       { label: "Parceiros", href: "/parceiros" },
     ],
@@ -35,7 +44,7 @@ export default function NovaFooter() {
   return (
     <footer className="px-3 pb-3 sm:px-4 sm:pb-4" style={{ fontFamily: "var(--font-display)" }}>
       <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-[28px] bg-[#183A51] px-6 pt-12 text-white sm:rounded-[36px] sm:px-12 sm:pt-16">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
           <div>
             <h2 className="text-[clamp(34px,4.6vw,64px)] font-semibold leading-[1.03] tracking-[-0.045em]">
               Teste a Lumia
@@ -70,7 +79,7 @@ export default function NovaFooter() {
             </div>
           </div>
 
-          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <nav aria-label="Rodapé" className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {COLS.map((c) => (
               <div key={c.title}>
                 <p className="mb-4 text-[14px] text-white/45">{c.title}</p>

@@ -13,12 +13,11 @@ const integrations = [
 
 export default function IntegrationsSection() {
   return (
-    <section id="integracoes" className="bg-[#F7F7F7] py-20 scroll-mt-24">
+    <section id="integracoes" className="scroll-mt-24 bg-white pt-20">
       <div className="max-w-[1100px] mx-auto px-5 lg:px-12">
-        <div className="text-center mb-12">
-          <span className="section-badge mb-4">Integrações</span>
+        <div className="mb-10">
           <h2
-            className="text-[30px] md:text-[36px] font-semibold leading-[1.2] text-[#183A51] mt-4"
+            className="max-w-[760px] text-[clamp(32px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.04em] text-[#183A51]"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Conectado com as ferramentas que sua clínica já usa
@@ -29,13 +28,13 @@ export default function IntegrationsSection() {
           {integrations.map((it, i) => (
             <motion.div
               key={it.name}
-              className="rounded-xl p-6 bg-white border border-gray-100 hover:shadow-md transition-shadow duration-300"
+              className="rounded-[28px] bg-[#F3F6F8] p-7"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.06 }}
             >
-              <div className="w-10 h-10 rounded-lg bg-[#183A51]/6 flex items-center justify-center mb-4">
+              <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center mb-4">
                 <span
                   className="text-[15px] font-bold text-[#183A51]"
                   style={{ fontFamily: "var(--font-display)" }}
