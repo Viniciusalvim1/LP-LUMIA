@@ -17,7 +17,7 @@ const TABS = [
     titulo: "Agenda que confirma sozinha",
     texto: "Visão por dia, semana e mês, por profissional. A paciente recebe o lembrete no WhatsApp e confirma com um toque.",
     itens: ["Arrastar e soltar para remarcar", "Bloqueios e horários por profissional", "Intervalo mínimo entre sessões"],
-    video: "treinos/agenda",
+    video: "demos/agenda",
   },
   {
     id: "funil",
@@ -25,7 +25,7 @@ const TABS = [
     titulo: "Nenhum lead esfria no WhatsApp",
     texto: "Cada conversa vira um card no funil, com etapa, responsável e histórico. Você vê quem está perto de fechar.",
     itens: ["WhatsApp e Instagram no mesmo inbox", "Leads de anúncio entram sozinhos", "Orçamento direto no card"],
-    video: "treinos/funil",
+    video: "demos/funil",
   },
   {
     id: "pacotes",
@@ -33,7 +33,7 @@ const TABS = [
     titulo: "Vendeu o pacote, as sessões já existem",
     texto: "A venda gera as sessões, o contrato e as parcelas de uma vez. Sessão pendente nunca mais some no caderno.",
     itens: ["Sessões controladas por paciente", "Comissão de venda e de execução", "Contrato com assinatura digital"],
-    video: "treinos/venda",
+    video: "demos/venda",
   },
   {
     id: "financeiro",
@@ -41,7 +41,7 @@ const TABS = [
     titulo: "O financeiro fecha sem planilha",
     texto: "Receitas, despesas, contas a receber e DRE alimentados pelas próprias vendas e atendimentos.",
     itens: ["DRE e fluxo de caixa", "Comissões calculadas", "Cobrança com baixa automática"],
-    video: "financeiro",
+    video: "demos/financeiro",
   },
   {
     id: "atendimento",
@@ -49,7 +49,7 @@ const TABS = [
     titulo: "Atendimento registrado e assinado",
     texto: "Fichas, anamneses e fotos de antes e depois no prontuário da paciente, com assinatura digital.",
     itens: ["Fichas personalizáveis", "Paciente preenche pelo celular", "Baixa automática de estoque"],
-    video: "treinos/atendimento",
+    video: "demos/atendimento",
   },
   {
     id: "ia",
@@ -57,7 +57,7 @@ const TABS = [
     titulo: "IA que atende e IA que analisa",
     texto: "Agentes de IA respondem no WhatsApp e no Instagram, qualificam o lead e chamam a equipe quando precisa. A Lumia AI responde sobre a clínica e cria peças de divulgação.",
     itens: ["Agentes com regras e limites seus", "Retomada de leads parados", "Entende áudio e imagem"],
-    video: "treinos/ia",
+    video: "demos/lumia-ai",
   },
 ];
 
@@ -89,7 +89,7 @@ const OUTRAS: { label: string; itens: Item[] }[] = [
         titulo: "Cobrança com baixa automática",
         texto: "Link de pagamento e Pix pelo WhatsApp, cartão em até 18x e boleto. A parcela fica paga no financeiro sozinha.",
         itens: ["Pix, boleto e cartão", "Baixa automática da parcela", "Sem taxa da Lumia"],
-        video: "treinos/checkout",
+        video: "demos/checkout",
       },
     ],
   },
