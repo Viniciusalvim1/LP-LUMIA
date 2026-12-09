@@ -13,16 +13,6 @@ const raiz = join(__dirname, "..", "..");
 const TEAL = "#048489";
 const NAVY = "#183A51";
 
-// Lua da marca: círculo recortado por outro deslocado para cima e à direita,
-// mais o ponto. Coordenadas num quadro 100×100.
-function lua(cor: string, fundo: string) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs><mask id="m"><rect width="100" height="100" fill="#fff"/><circle cx="61" cy="38" r="25" fill="#000"/></mask></defs>
-  <rect width="100" height="100" fill="${fundo}"/>
-  <circle cx="44" cy="56" r="32" fill="${cor}" mask="url(#m)"/>
-  <circle cx="76" cy="24" r="7.5" fill="${cor}"/>
-</svg>`;
-}
 const uri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
 async function png(el: React.ReactElement, w: number, ht: number, fonts = false) {
@@ -39,13 +29,30 @@ async function png(el: React.ReactElement, w: number, ht: number, fonts = false)
   return Buffer.from(await res.arrayBuffer());
 }
 
-// Ícone: a lua ocupa ~62% do quadro, folga para o recorte circular.
+// Ícone: o ícone oficial (LOGO LUMIA/7.png) ampliado sobre o mesmo verde.
+// Os cantos arredondados dele caem fora do quadro, então o quadrado fica cheio.
+const iconeOficial = () =>
+  `data:image/png;base64,${readFileSync(join(raiz, "public/LOGO LUMIA/7.png")).toString("base64")}`;
 function icone(tam: number) {
-  const m = Math.round(tam * 0.15);
+  const z = Math.round(tam * 1.32);
   return h(
     "div",
-    { style: { width: tam, height: tam, display: "flex", background: TEAL } },
-    h("img", { src: uri(lua("#fff", TEAL)), width: tam - 2 * m, height: tam - 2 * m, style: { margin: m } }),
+    { style: { width: tam, height: tam, display: "flex", background: TEAL, position: "relative", overflow: "hidden" } },
+    h("img", { src: iconeOficial(), width: z, height: z, style: { position: "absolute", left: (tam - z) / 2, top: (tam - z) / 2 } }),
+  );
+}
+
+// Logo oficial branco (LOGO LUMIA/15.png), recortado na área desenhada (17,163 → 478,325).
+function logoBranco(largura: number) {
+  const k = largura / 461;
+  return h(
+    "div",
+    { style: { width: largura, height: Math.round(162 * k), display: "flex", position: "relative", overflow: "hidden" } },
+    h("img", {
+      src: `data:image/png;base64,${readFileSync(join(raiz, "public/LOGO LUMIA/15.png")).toString("base64")}`,
+      width: Math.round(500 * k), height: Math.round(500 * k),
+      style: { position: "absolute", left: -Math.round(17 * k), top: -Math.round(163 * k) },
+    }),
   );
 }
 
@@ -71,45 +78,34 @@ function ico(imagens: { tam: number; dados: Buffer }[]) {
 
 // Imagem de link: o hero da home dentro de uma moldura branca, como no site.
 function compartilhamento() {
-  const W = 1200, H = 630, borda = 16;
+  const W = 1200, H = 630, borda = 18, raio = 30;
+  const iw = W - 2 * borda, ih = H - 2 * borda;
   const foto = `data:image/jpeg;base64,${readFileSync(join(raiz, "public/videos/hero-noite-v3-poster.jpg")).toString("base64")}`;
+  const camada = { position: "absolute" as const, left: 0, top: 0, width: iw, height: ih, borderRadius: raio };
   return h(
     "div",
     { style: { width: W, height: H, display: "flex", background: "#fff", padding: borda, fontFamily: "Montserrat" } },
     h(
       "div",
-      {
-        style: {
-          flex: 1, display: "flex", flexDirection: "column", alignItems: "center", position: "relative",
-          borderRadius: 32, overflow: "hidden", color: "#fff", background: NAVY,
-        },
-      },
-      h("img", {
-        src: foto, width: W - 2 * borda, height: H - 2 * borda,
-        style: { position: "absolute", left: 0, top: 0, objectFit: "cover", objectPosition: "50% 30%" },
-      }),
-      // escurece para o texto ler bem, como o hero
+      { style: { width: iw, height: ih, display: "flex", flexDirection: "column", alignItems: "center", position: "relative", borderRadius: raio, color: "#fff" } },
+      // o raio vai em cada camada: o recorte do pai não vale para filhos absolutos
+      h("img", { src: foto, width: iw, height: ih, style: { ...camada, objectFit: "cover", objectPosition: "50% 30%" } }),
       h("div", {
         style: {
-          position: "absolute", left: 0, top: 0, width: "100%", height: "100%",
-          backgroundImage: "linear-gradient(180deg, rgba(13,31,45,0.55) 0%, rgba(13,31,45,0.35) 45%, rgba(13,31,45,0.7) 100%)",
+          ...camada,
+          backgroundImage: "linear-gradient(180deg, rgba(13,31,45,0.6) 0%, rgba(13,31,45,0.3) 50%, rgba(13,31,45,0.55) 100%)",
         },
       }),
+      h("div", { style: { position: "absolute", left: 42, top: 36, display: "flex" } }, logoBranco(190)),
       h(
         "div",
-        { style: { position: "absolute", left: 44, top: 38, display: "flex", alignItems: "center", gap: 14 } },
-        h("img", { src: uri(lua("#fff", TEAL)), width: 50, height: 50, style: { borderRadius: 14 } }),
-        h("div", { style: { fontSize: 34, fontWeight: 600, letterSpacing: -1 } }, "lumia"),
-      ),
-      h(
-        "div",
-        { style: { display: "flex", flexDirection: "column", alignItems: "center", marginTop: 150 } },
-        h("div", { style: { fontSize: 92, fontWeight: 600, letterSpacing: -4, lineHeight: 1.02, color: "#7FE0BF" } }, "Menos faltas"),
-        h("div", { style: { fontSize: 92, fontWeight: 600, letterSpacing: -4, lineHeight: 1.02 } }, "na sua clínica"),
+        { style: { display: "flex", flexDirection: "column", alignItems: "center", marginTop: 158 } },
+        h("div", { style: { fontSize: 84, fontWeight: 600, letterSpacing: -3.5, lineHeight: 1.04, color: "#7FE0BF" } }, "Pode descansar."),
+        h("div", { style: { fontSize: 84, fontWeight: 600, letterSpacing: -3.5, lineHeight: 1.04 } }, "A Lumia cuida da clínica."),
         h(
           "div",
-          { style: { fontSize: 27, fontWeight: 500, color: "rgba(255,255,255,0.88)", marginTop: 26, textAlign: "center", maxWidth: 860, lineHeight: 1.4 } },
-          "Agenda, vendas, financeiro e WhatsApp com IA num sistema só, feito para clínicas de estética.",
+          { style: { fontSize: 26, fontWeight: 500, color: "rgba(255,255,255,0.9)", marginTop: 24, textAlign: "center", maxWidth: 900, lineHeight: 1.4 } },
+          "IA que atende no WhatsApp, agenda que confirma sozinha e cobrança com baixa automática, 24 horas por dia.",
         ),
       ),
     ),
