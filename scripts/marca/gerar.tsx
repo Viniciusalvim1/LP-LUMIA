@@ -69,47 +69,49 @@ function ico(imagens: { tam: number; dados: Buffer }[]) {
   return Buffer.concat([cab, ...imagens.map((i) => i.dados)]);
 }
 
+// Imagem de link: o hero da home dentro de uma moldura branca, como no site.
 function compartilhamento() {
-  const W = 1200, H = 630;
+  const W = 1200, H = 630, borda = 16;
+  const foto = `data:image/jpeg;base64,${readFileSync(join(raiz, "public/videos/hero-noite-v3-poster.jpg")).toString("base64")}`;
   return h(
     "div",
-    {
-      style: {
-        width: W, height: H, display: "flex", flexDirection: "column", justifyContent: "space-between",
-        background: NAVY, color: "#fff", fontFamily: "Montserrat", padding: "64px 72px", position: "relative",
+    { style: { width: W, height: H, display: "flex", background: "#fff", padding: borda, fontFamily: "Montserrat" } },
+    h(
+      "div",
+      {
+        style: {
+          flex: 1, display: "flex", flexDirection: "column", alignItems: "center", position: "relative",
+          borderRadius: 32, overflow: "hidden", color: "#fff", background: NAVY,
+        },
       },
-    },
-    // lua grande, cortada pela borda direita
-    h("img", {
-      src: uri(lua("#4CB794", "transparent").replace('<rect width="100" height="100" fill="transparent"/>', "")),
-      width: 560, height: 560,
-      style: { position: "absolute", right: -90, top: 70, opacity: 0.22 },
-    }),
-    h(
-      "div",
-      { style: { display: "flex", alignItems: "center", gap: 18 } },
-      h("img", { src: uri(lua("#fff", TEAL)), width: 64, height: 64, style: { borderRadius: 18 } }),
-      h("div", { style: { fontSize: 44, fontWeight: 600, letterSpacing: -1.5 } }, "lumia"),
-    ),
-    h(
-      "div",
-      { style: { display: "flex", flexDirection: "column" } },
+      h("img", {
+        src: foto, width: W - 2 * borda, height: H - 2 * borda,
+        style: { position: "absolute", left: 0, top: 0, objectFit: "cover", objectPosition: "50% 30%" },
+      }),
+      // escurece para o texto ler bem, como o hero
+      h("div", {
+        style: {
+          position: "absolute", left: 0, top: 0, width: "100%", height: "100%",
+          backgroundImage: "linear-gradient(180deg, rgba(13,31,45,0.55) 0%, rgba(13,31,45,0.35) 45%, rgba(13,31,45,0.7) 100%)",
+        },
+      }),
       h(
         "div",
-        { style: { fontSize: 76, fontWeight: 600, lineHeight: 1.04, letterSpacing: -3.5, maxWidth: 860 } },
-        "O sistema de gestão para clínicas de estética",
+        { style: { position: "absolute", left: 44, top: 38, display: "flex", alignItems: "center", gap: 14 } },
+        h("img", { src: uri(lua("#fff", TEAL)), width: 50, height: 50, style: { borderRadius: 14 } }),
+        h("div", { style: { fontSize: 34, fontWeight: 600, letterSpacing: -1 } }, "lumia"),
       ),
       h(
         "div",
-        { style: { fontSize: 29, fontWeight: 500, color: "rgba(255,255,255,0.72)", marginTop: 26, maxWidth: 1000, lineHeight: 1.35 } },
-        "Agenda, vendas, financeiro e WhatsApp com IA no mesmo lugar.",
+        { style: { display: "flex", flexDirection: "column", alignItems: "center", marginTop: 150 } },
+        h("div", { style: { fontSize: 92, fontWeight: 600, letterSpacing: -4, lineHeight: 1.02, color: "#7FE0BF" } }, "Menos faltas"),
+        h("div", { style: { fontSize: 92, fontWeight: 600, letterSpacing: -4, lineHeight: 1.02 } }, "na sua clínica"),
+        h(
+          "div",
+          { style: { fontSize: 27, fontWeight: 500, color: "rgba(255,255,255,0.88)", marginTop: 26, textAlign: "center", maxWidth: 860, lineHeight: 1.4 } },
+          "Agenda, vendas, financeiro e WhatsApp com IA num sistema só, feito para clínicas de estética.",
+        ),
       ),
-    ),
-    h(
-      "div",
-      { style: { display: "flex", alignItems: "center", gap: 14, fontSize: 24, fontWeight: 500 } },
-      h("div", { style: { display: "flex", background: "#4CB794", borderRadius: 999, padding: "12px 26px", fontWeight: 600 } }, "Teste grátis"),
-      h("div", { style: { color: "rgba(255,255,255,0.7)", marginLeft: 8 } }, "lumiaclin.com.br"),
     ),
   );
 }
