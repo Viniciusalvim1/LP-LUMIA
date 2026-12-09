@@ -1,6 +1,11 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { getAllPostsMeta, CATEGORY_SLUG } from "@/lib/blog";
+import { calculadoras } from "@/content/conteudo/calculadoras";
+import { glossario } from "@/content/conteudo/glossario";
+import { guias } from "@/content/conteudo/guias";
+import { modelos } from "@/content/conteudo/modelos";
+import { temas } from "@/content/conteudo/temas";
 
 export const revalidate = 3600;
 
@@ -36,5 +41,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...categoryRoutes, ...postRoutes];
+  const contentRoutes: MetadataRoute.Sitemap = [
+    "conteudo", "guias", "glossario", "calculadoras", "modelos",
+    ...temas.map((t) => `conteudo/${t.id}`),
+    ...guias.map((g) => `guias/${g.slug}`),
+    ...glossario.map((t) => `glossario/${t.slug}`),
+    ...calculadoras.map((c) => `calculadoras/${c.slug}`),
+    ...modelos.map((m) => `modelos/${m.slug}`),
+  ].map((path) => ({
+    url: `${SITE_URL}/${path}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...contentRoutes, ...categoryRoutes, ...postRoutes];
 }

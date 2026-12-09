@@ -18,16 +18,45 @@ const SIGNUP_URL = "https://app.lumiaclin.com.br/#signup";
 export interface NavLink {
   label: string;
   href: string;
+  /** Submenu (abre no hover/foco no desktop; lista recuada no celular). */
+  children?: { label: string; href: string; todos?: boolean }[];
 }
 
 // Padrão do site. A LP de tráfego pago passa a própria lista, com
 // âncoras internas — lá cada link para fora é uma rota de fuga num
 // clique que já foi pago.
 const DEFAULT_LINKS: NavLink[] = [
-  { label: "Funcionalidades", href: "/funcionalidades" },
+  {
+    label: "Como funciona",
+    href: "/funcionalidades",
+    children: [
+      { label: "WhatsApp e Instagram no mesmo lugar", href: "/funcionalidades#conversas" },
+      { label: "Do lead à venda no funil", href: "/funcionalidades#funil" },
+      { label: "Agenda que confirma sozinha", href: "/funcionalidades#agenda" },
+      { label: "Pacotes e sessões", href: "/funcionalidades#pacotes" },
+      { label: "Financeiro e cobrança", href: "/funcionalidades#financeiro" },
+      { label: "Fichas e contratos digitais", href: "/funcionalidades#contratos" },
+      { label: "Todas as funcionalidades", href: "/funcionalidades", todos: true },
+    ],
+  },
   { label: "Sobre Nós", href: "/#sobre" },
   { label: "Planos", href: "/#planos" },
+  {
+    label: "Conteúdo",
+    href: "/conteudo",
+    children: [
+      { label: "Blog", href: "/blog" },
+      { label: "Guias completos", href: "/guias" },
+      { label: "Glossário de gestão", href: "/glossario" },
+      { label: "Calculadoras gratuitas", href: "/calculadoras" },
+      { label: "Modelos e planilhas", href: "/modelos" },
+      { label: "Todo o conteúdo", href: "/conteudo", todos: true },
+    ],
+  },
 ];
+
+// curva "ease-out-expo": arranca rápido e assenta devagar
+const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 
 // Posição vertical onde medimos — fundo do pill (~68px do topo da viewport)
 const DETECT_Y = 68;
@@ -98,6 +127,26 @@ export default function Navbar({
   const morph = morphFromHero || expandAtTop;
   const [theme, setTheme] = useState<Theme>("dark");
   const [menuOpen, setMenuOpen] = useState(false);
+  // submenu do desktop: qual item está aberto e onde ancorar
+  const [drop, setDrop] = useState<{ href: string; left: number } | null>(null);
+  const dropItem = links.find((l) => l.href === drop?.href);
+  // fecha com um pequeno atraso: atravessar o vão até o painel não fecha o menu
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  };
+  const closeSoon = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setDrop(null), 160);
+  };
+  const openDrop = (l: NavLink, el: HTMLElement) => {
+    cancelClose();
+    const header = el.closest("header");
+    if (!l.children || !header) return setDrop(null);
+    const left = el.getBoundingClientRect().left - header.getBoundingClientRect().left;
+    setDrop({ href: l.href, left });
+  };
+  useEffect(() => cancelClose, []);
   const ctaDesktopRef = useRef<HTMLAnchorElement>(null);
   const ctaMobileRef = useRef<HTMLAnchorElement>(null);
   const { scrollY } = useScroll();
@@ -227,6 +276,10 @@ export default function Navbar({
         initial={{ y: -56, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        onMouseEnter={cancelClose}
+        onMouseLeave={closeSoon}
+        onKeyDown={(e) => { if (e.key === "Escape") setDrop(null); }}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setDrop(null); }}
       >
         <motion.div
           className={
@@ -296,16 +349,22 @@ export default function Navbar({
 
             {/* Links */}
             <nav className="flex items-center gap-1" aria-label="Navegação principal">
-              {links.map((l) => (
+              {links.map((l) => {
+                const aberto = drop?.href === l.href;
+                return (
                 <a
                   key={l.href}
                   href={l.href}
-                  className="relative cursor-pointer rounded-full px-4 py-1.5 text-[14px] font-medium transition-all duration-300"
+                  className="relative inline-flex cursor-pointer items-center rounded-full px-4 py-1.5 text-[14px] font-medium transition-colors duration-200"
                   style={{
                     fontFamily: "var(--font-display)",
-                    color: s.linkColor,
+                    color: aberto ? s.logoText : s.linkColor,
                   }}
+                  aria-haspopup={l.children ? "true" : undefined}
+                  aria-expanded={l.children ? aberto : undefined}
+                  onFocus={(e) => openDrop(l, e.currentTarget)}
                   onMouseEnter={(e) => {
+                    openDrop(l, e.currentTarget);
                     (e.currentTarget as HTMLElement).style.backgroundColor = s.linkHoverBg;
                   }}
                   onMouseLeave={(e) => {
@@ -313,8 +372,39 @@ export default function Navbar({
                   }}
                 >
                   {l.label}
+                  {l.children && (
+                    <svg
+                      aria-hidden="true"
+                      width="11"
+                      height="11"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.6"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="ml-1 -mr-0.5"
+                      style={{
+                        transform: aberto ? "rotate(180deg)" : "rotate(0deg)",
+                        opacity: aberto ? 1 : 0.6,
+                        transition: "transform 300ms cubic-bezier(0.16,1,0.3,1), opacity 300ms cubic-bezier(0.16,1,0.3,1)",
+                      }}
+                    >
+                      <path d="M6 9l6 6 6-6" />
+                    </svg>
+                  )}
+                  {/* sublinhado do item aberto */}
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-0 left-4 right-4 h-[1.5px] origin-left rounded-full bg-[#4CB794]"
+                    style={{
+                      transform: aberto ? "scaleX(1)" : "scaleX(0)",
+                      transition: "transform 300ms cubic-bezier(0.16,1,0.3,1)",
+                    }}
+                  />
                 </a>
-              ))}
+                );
+              })}
             </nav>
 
             {/* CTA */}
@@ -351,6 +441,83 @@ export default function Navbar({
             }}
           />
         )}
+        {/* Painel do submenu: um só, que desliza entre os itens e muda de
+            tamanho em vez de sumir e reaparecer. */}
+        <AnimatePresence>
+          {dropItem?.children && (
+            <motion.div
+              key="submenu"
+              // o padding-top faz a ponte entre o link e o painel (o hover não cai)
+              className="absolute left-0 top-full z-20 -mt-2 pt-4"
+              initial={{ opacity: 0, y: -8, x: drop!.left }}
+              animate={{ opacity: 1, y: 0, x: drop!.left }}
+              exit={{ opacity: 0, y: -8, transition: { duration: 0.16, ease: "easeIn" } }}
+              transition={{
+                opacity: { duration: 0.22, ease: EASE_OUT_EXPO },
+                y: { duration: 0.35, ease: EASE_OUT_EXPO },
+                x: { type: "spring", stiffness: 420, damping: 38, mass: 0.7 },
+              }}
+              onMouseEnter={cancelClose}
+            >
+              <motion.div
+                layout
+                transition={{ layout: { type: "spring", stiffness: 420, damping: 38, mass: 0.7 } }}
+                className="overflow-hidden bg-white p-2 ring-1 ring-[#183A51]/8"
+                style={{
+                  fontFamily: "var(--font-display)",
+                  borderRadius: 22,
+                  boxShadow: "0 18px 50px rgba(24,58,81,0.18)",
+                }}
+              >
+                <AnimatePresence mode="popLayout" initial={false}>
+                  <motion.ul
+                    key={dropItem.href}
+                    layout="position"
+                    className="min-w-[250px]"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 0.18 }}
+                  >
+                    {dropItem.children.map((c, i) => (
+                      <motion.li
+                        key={c.href + c.label}
+                        initial={{ opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.3, delay: 0.02 * i, ease: EASE_OUT_EXPO }}
+                        className={c.todos ? "mt-1 border-t border-[#183A51]/8 pt-1" : undefined}
+                      >
+                        <a
+                          href={c.href}
+                          onClick={() => setDrop(null)}
+                          className={`group flex items-center justify-between gap-6 whitespace-nowrap rounded-[14px] px-4 py-2.5 text-[14px] font-medium transition-colors duration-200 hover:bg-[#F3F6F8] ${
+                            c.todos ? "text-[#2f8f6f]" : "text-[#183A51]"
+                          }`}
+                        >
+                          {c.label}
+                          <svg
+                            aria-hidden="true"
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            className="-translate-x-1 opacity-0 transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-0 group-hover:opacity-100"
+                          >
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                          </svg>
+                        </a>
+                      </motion.li>
+                    ))}
+                  </motion.ul>
+                </AnimatePresence>
+              </motion.div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.header>
 
       {/* ── Mobile: pill esticado ── */}
@@ -477,28 +644,28 @@ export default function Navbar({
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              className="mt-2 rounded-2xl overflow-hidden flex flex-col"
+              className="mt-2 flex max-h-[calc(100dvh-110px)] flex-col overflow-y-auto rounded-2xl"
               style={pillStyle}
               initial={{ opacity: 0, scale: 0.96, y: -8 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -8 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
             >
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="px-6 py-4 text-[15px] font-medium transition-colors cursor-pointer border-b last:border-0"
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    color: s.linkColor,
-                    borderColor: s.divider,
-                  }}
-                >
-                  {l.label}
-                </a>
-              ))}
+              {links
+                .flatMap((l) => [{ ...l, sub: false }, ...(l.children ?? []).map((c) => ({ ...c, sub: true }))])
+                .map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`cursor-pointer border-b font-medium transition-colors last:border-0 ${
+                      l.sub ? "py-3 pl-10 pr-6 text-[14px]" : "px-6 py-4 text-[15px]"
+                    }`}
+                    style={{ fontFamily: "var(--font-display)", color: s.linkColor, borderColor: s.divider }}
+                  >
+                    {l.label}
+                  </a>
+                ))}
               <div className="p-4">
                 <a
                   ref={ctaMobileRef}

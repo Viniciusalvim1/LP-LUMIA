@@ -423,9 +423,9 @@ body {
 
 /* CTA interno */
 .cta-section {
-  background: linear-gradient(135deg, #183A51 0%, #1673A3 100%);
+  background: #183A51;
   color: white;
-  border-radius: 20px;
+  border-radius: 28px;
   padding: 36px 32px;
   margin: 48px 0;
   text-align: center;

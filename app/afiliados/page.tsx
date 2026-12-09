@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import Starfield from "@/components/Starfield";
+import { PageHero, PageShell } from "@/components/site/ui";
 import { site } from "@/lib/site";
 
 const WHATSAPP_URL =
@@ -159,133 +157,54 @@ export const metadata: Metadata = {
   },
 };
 
-function SectionTitle({
-  badge,
-  title,
-  description,
-  centered = false,
-}: {
-  badge: string;
-  title: string;
-  description?: string;
-  centered?: boolean;
-}) {
+function SectionTitle({ title, description }: { title: string; description?: string }) {
   return (
-    <div className={centered ? "text-center max-w-[820px] mx-auto" : "max-w-[820px]"}>
-      <span className="section-badge mb-4">{badge}</span>
-      <h2
-        className="text-[30px] md:text-[38px] font-semibold leading-[1.15] text-[#183A51] mt-4"
-        style={{ fontFamily: "var(--font-display)" }}
-      >
-        {title}
-      </h2>
-      {description ? (
-        <p
-          className="text-[16px] md:text-[17px] leading-[1.75] text-[#69727D] mt-5"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
-          {description}
-        </p>
-      ) : null}
+    <div className="max-w-[820px]">
+      <h2 className="text-[clamp(32px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.04em] text-[#183A51]">{title}</h2>
+      {description && <p className="mt-5 text-[17px] leading-[1.7] text-[#183A51]/65">{description}</p>}
     </div>
   );
 }
 
 export default function AfiliadosPage() {
   return (
-    <>
-      <Navbar />
-
-      <section
-        data-navbar-theme="dark"
-        className="relative overflow-hidden pt-[140px] pb-24"
-        style={{ backgroundColor: "#183A51" }}
-      >
-        <Starfield count={120} seed={8} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(76,183,148,0.16)_0%,transparent_58%)] pointer-events-none" />
-
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-10 items-center">
-            <div className="max-w-[760px]">
-              <span
-                className="inline-block bg-[#4CB794]/20 text-[#4CB794] text-[14px] font-medium px-4 py-1.5 rounded-full mb-6"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Programa de Afiliados Lumia
-              </span>
-
-              <h1
-                className="text-[36px] sm:text-[46px] md:text-[58px] font-bold leading-[1.06] tracking-[-0.03em] text-white"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Indique clínicas para a Lumia e{" "}
-                <span className="headline-highlight">ganhe de uma vez ou todo mês</span>
-              </h1>
-
-              <p
-                className="text-[17px] md:text-[19px] leading-[1.8] text-white/72 mt-6 max-w-[680px]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Você conecta a Lumia com clínicas que precisam organizar melhor a operação. Nosso time apresenta o sistema, faz a demonstração e conduz a negociação. Você acompanha cada indicação e cada comissão no seu portal de parceiro.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4 mt-9">
-                <a
-                  href={PORTAL_URL}
-                  className="inline-flex items-center justify-center rounded-full px-7 py-4 text-[15px] font-semibold text-white bg-[#4CB794] hover:bg-[#3da882] transition-colors"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Quero ser parceiro
-                </a>
-                <a
-                  href="#como-funciona"
-                  className="inline-flex items-center justify-center rounded-full px-7 py-4 text-[15px] font-semibold text-white border border-white/18 hover:bg-white/8 transition-colors"
-                  style={{ fontFamily: "var(--font-display)" }}
-                >
-                  Ver como funciona
-                </a>
-              </div>
-            </div>
-
-            <div className="rounded-[28px] border border-white/12 bg-white/8 backdrop-blur-sm p-7 lg:p-8">
-              <p
-                className="text-[13px] uppercase tracking-[0.22em] text-[#4CB794]"
-                style={{ fontFamily: "var(--font-display)" }}
-              >
-                Resumo rápido
-              </p>
-              <div className="mt-5 space-y-5">
-                {[
-                  ["Ganho imediato", "A 1ª mensalidade: R$ 349,90 no plano completo"],
-                  ["Ganho recorrente", "Cerca de R$ 50 por mês, por clínica, sem limite de meses"],
-                  ["Sua função", "Indicar clínicas qualificadas"],
-                  ["Nossa função", "Apresentar, vender, implantar e dar suporte"],
-                ].map(([label, value]) => (
-                  <div key={label} className="border-b border-white/10 pb-5 last:border-b-0 last:pb-0">
-                    <p
-                      className="text-[14px] text-white/55 mb-1"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {label}
-                    </p>
-                    <p
-                      className="text-[21px] leading-[1.35] font-semibold text-white"
-                      style={{ fontFamily: "var(--font-display)" }}
-                    >
-                      {value}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <PageShell>
+      <PageHero
+        crumbs={[{ label: "Programa de Afiliados" }]}
+        title="Indique clínicas para a Lumia e ganhe de uma vez ou todo mês"
+        lead="Você conecta a Lumia com clínicas que precisam organizar melhor a operação. Nosso time apresenta o sistema, faz a demonstração e conduz a negociação. Você acompanha cada indicação e cada comissão no seu portal de parceiro."
+        aside={
+          <div className="rounded-[28px] bg-[#F3F6F8] p-7">
+            <p className="text-[14px] font-semibold text-[#183A51]/55">Resumo rápido</p>
+            <dl className="mt-4 divide-y divide-[#183A51]/10">
+              {[
+                ["Ganho imediato", "A 1ª mensalidade: R$ 349,90 no plano completo"],
+                ["Ganho recorrente", "Cerca de R$ 50 por mês, por clínica, sem limite de meses"],
+                ["Sua função", "Indicar clínicas qualificadas"],
+                ["Nossa função", "Apresentar, vender, implantar e dar suporte"],
+              ].map(([label, value]) => (
+                <div key={label} className="py-4">
+                  <dt className="text-[14px] text-[#183A51]/55">{label}</dt>
+                  <dd className="mt-1 text-[19px] font-semibold leading-[1.35] text-[#183A51]">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
+        }
+      >
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={PORTAL_URL} className="inline-flex justify-center rounded-full bg-[#183A51] px-7 py-4 text-[16px] font-semibold text-white hover:bg-[#102a3b]">
+            Quero ser parceiro
+          </a>
+          <a href="#como-funciona" className="inline-flex justify-center rounded-full bg-[#F3F6F8] px-7 py-4 text-[16px] font-semibold text-[#183A51] hover:bg-[#E9F3F0]">
+            Ver como funciona
+          </a>
         </div>
-      </section>
+      </PageHero>
 
-      <section data-navbar-theme="light" className="bg-white py-20 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 lg:px-12">
+      <section data-navbar-theme="light" className="py-14 md:py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <SectionTitle
-            badge="Sobre a Lumia"
             title="O que é a Lumia?"
             description="A Lumia é um sistema completo para clínicas de estética que querem organizar melhor sua operação, vender mais e ter mais controle sobre o negócio. Em vez de usar uma ferramenta para agenda, outra para financeiro, outra para CRM e ainda depender de planilhas, a clínica centraliza tudo em uma única plataforma."
           />
@@ -304,7 +223,7 @@ export default function AfiliadosPage() {
             {platformCapabilities.map((item) => (
               <div
                 key={item}
-                className="rounded-[22px] border border-[#E7EDF2] bg-[#F7FAFC] px-6 py-5"
+                className="rounded-[22px] bg-[#F3F6F8] px-6 py-5"
               >
                 <div className="flex items-start gap-4">
                   <div className="mt-1 w-5 h-5 rounded-full bg-[#4CB794] flex items-center justify-center shrink-0">
@@ -325,20 +244,18 @@ export default function AfiliadosPage() {
         </div>
       </section>
 
-      <section data-navbar-theme="light" className="bg-[#F7F7F7] py-20 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 lg:px-12">
+      <section data-navbar-theme="light" className="py-14 md:py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <SectionTitle
-            badge="Perfil ideal"
             title="Para quem a Lumia é indicada?"
             description="O programa funciona melhor quando você indica operações que já sentem dor de agenda, vendas, atendimento ou controle financeiro."
-            centered
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-12">
             {idealFor.map((item) => (
               <div
                 key={item.title}
-                className="rounded-[24px] bg-white border border-[#E8EEF3] p-6 min-h-[220px] flex flex-col shadow-[0_16px_50px_rgba(24,58,81,0.06)] hover:-translate-y-1 hover:shadow-[0_22px_60px_rgba(24,58,81,0.10)] transition-all duration-300"
+                className="flex flex-col rounded-[28px] bg-[#F3F6F8] p-7"
               >
                 <div className="w-12 h-12 rounded-2xl bg-[#183A51] text-[#4CB794] flex items-center justify-center shrink-0">
                   {item.icon}
@@ -355,18 +272,6 @@ export default function AfiliadosPage() {
                 >
                   {item.description}
                 </p>
-                <div className="mt-auto pt-5">
-                  <span
-                    className="inline-flex items-center gap-2 text-[13px] font-medium text-[#1673A3]"
-                    style={{ fontFamily: "var(--font-display)" }}
-                  >
-                    Perfil com potencial
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14" />
-                      <path d="m12 5 7 7-7 7" />
-                    </svg>
-                  </span>
-                </div>
               </div>
             ))}
           </div>
@@ -376,20 +281,10 @@ export default function AfiliadosPage() {
       <section
         id="como-funciona"
         data-navbar-theme="dark"
-        className="relative overflow-hidden py-20 md:py-24"
-        style={{ backgroundColor: "#183A51" }}
+        className="relative mx-3 overflow-hidden rounded-[28px] bg-[#183A51] py-16 sm:mx-4 sm:rounded-[36px] lg:py-20"
       >
-        <Starfield count={90} seed={9} />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(22,115,163,0.12)_0%,transparent_65%)] pointer-events-none" />
-
-        <div className="relative z-10 max-w-[1200px] mx-auto px-5 lg:px-12">
+        <div className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-10">
           <div className="max-w-[760px]">
-            <span
-              className="inline-block bg-white/10 text-[#4CB794] text-[14px] font-medium px-4 py-1.5 rounded-full mb-6"
-              style={{ fontFamily: "var(--font-display)" }}
-            >
-              Como funciona
-            </span>
             <h2
               className="text-[32px] md:text-[42px] font-semibold leading-[1.12] text-white"
               style={{ fontFamily: "var(--font-display)" }}
@@ -402,7 +297,7 @@ export default function AfiliadosPage() {
             {affiliateSteps.map((item) => (
               <div
                 key={item.step}
-                className="rounded-[28px] border border-white/10 bg-white/6 backdrop-blur-sm p-7"
+                className="rounded-[28px] bg-white/[0.07] p-7"
               >
                 <div className="w-12 h-12 rounded-full bg-[#4CB794] text-[#183A51] flex items-center justify-center text-[18px] font-bold">
                   {item.step}
@@ -425,11 +320,10 @@ export default function AfiliadosPage() {
         </div>
       </section>
 
-      <section data-navbar-theme="light" className="bg-white py-20 md:py-24">
-        <div className="max-w-[1200px] mx-auto px-5 lg:px-12">
+      <section data-navbar-theme="light" className="py-14 md:py-20">
+        <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-10 items-start">
             <SectionTitle
-              badge="Oportunidade"
               title="Por que essa é uma boa oportunidade?"
               description="Muitas clínicas estão crescendo, mas ainda operam com gestão desorganizada. Perdem leads, esquecem retornos, não acompanham os números e acabam dependendo demais de WhatsApp, papel e planilha."
             />
@@ -438,7 +332,7 @@ export default function AfiliadosPage() {
               {opportunityPoints.map((item) => (
                 <div
                   key={item}
-                  className="rounded-[24px] bg-[#F7FAFC] border border-[#E7EDF2] px-6 py-5"
+                  className="rounded-[28px] bg-[#F3F6F8] px-6 py-5"
                 >
                   <p
                     className="text-[16px] leading-[1.75] text-[#183A51]"
@@ -453,9 +347,9 @@ export default function AfiliadosPage() {
         </div>
       </section>
 
-      <section data-navbar-theme="dark" className="bg-[#0F2E42] py-20 md:py-24">
-        <div className="max-w-[1080px] mx-auto px-5 lg:px-12">
-          <div className="rounded-[32px] bg-[#183A51] border border-white/10 px-7 py-10 md:px-12 md:py-12 text-center">
+      <section className="px-3 sm:px-4">
+        <div className="mx-auto max-w-[1600px]">
+          <div className="rounded-[28px] bg-[#F3F6F8] px-7 py-12 text-center sm:rounded-[36px] md:px-12">
             <p
               className="text-[13px] uppercase tracking-[0.22em] text-[#4CB794]"
               style={{ fontFamily: "var(--font-display)" }}
@@ -463,13 +357,13 @@ export default function AfiliadosPage() {
               Resumo rápido
             </p>
             <h2
-              className="text-[32px] md:text-[44px] font-semibold leading-[1.12] text-white mt-5"
+              className="text-[32px] md:text-[44px] font-semibold leading-[1.12] tracking-[-0.035em] text-[#183A51] mt-5"
               style={{ fontFamily: "var(--font-display)" }}
             >
               Você escolhe: R$ 349,90 de uma vez ou cerca de R$ 50 todo mês
             </h2>
             <p
-              className="text-[17px] leading-[1.8] text-white/70 mt-5 max-w-[720px] mx-auto"
+              className="text-[17px] leading-[1.8] text-[#183A51]/70 mt-5 max-w-[720px] mx-auto"
               style={{ fontFamily: "var(--font-display)" }}
             >
               No ganho recorrente, 10 clínicas pagando rendem cerca de R$ 500 por mês, enquanto elas forem clientes. A partir da 7ª mensalidade, o recorrente rende mais que o imediato. Valores de referência para a mensalidade de R$ 349,90; a comissão acompanha o valor que a clínica efetivamente paga.
@@ -483,20 +377,17 @@ export default function AfiliadosPage() {
               Fazer meu cadastro de parceiro
             </a>
             <p
-              className="text-[14px] text-white/60 mt-5"
+              className="text-[14px] text-[#183A51]/60 mt-5"
               style={{ fontFamily: "var(--font-display)" }}
             >
-              <a href={REGULAMENTO_URL} className="underline hover:text-white">Ler o regulamento</a>
+              <a href={REGULAMENTO_URL} className="underline hover:text-[#183A51]">Ler o regulamento</a>
               {" · "}
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Tirar dúvidas no WhatsApp</a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="underline hover:text-[#183A51]">Tirar dúvidas no WhatsApp</a>
             </p>
           </div>
         </div>
       </section>
 
-      <div data-navbar-theme="dark">
-        <Footer />
-      </div>
-    </>
+    </PageShell>
   );
 }

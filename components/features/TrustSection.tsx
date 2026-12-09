@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Starfield from "../Starfield";
 
 const pillars = [
   {
@@ -49,18 +48,11 @@ const pillars = [
 
 export default function TrustSection() {
   return (
-    <section className="relative bg-[#183A51] py-20 overflow-hidden">
-      <Starfield count={90} seed={7} />
+    <section data-navbar-theme="dark" className="relative mx-3 overflow-hidden rounded-[28px] bg-[#183A51] py-16 sm:mx-4 sm:rounded-[36px] lg:py-20">
       <div className="relative z-10 max-w-[1100px] mx-auto px-5 lg:px-12">
-        <div className="text-center mb-12">
-          <span
-            className="inline-block bg-[#4CB794]/20 text-[#4CB794] text-[14px] font-medium px-4 py-1.5 rounded-full mb-4"
-            style={{ fontFamily: "var(--font-display)" }}
-          >
-            Arquitetura e confiabilidade
-          </span>
+        <div className="mb-12">
           <h2
-            className="text-[30px] md:text-[36px] font-semibold leading-[1.2] text-white"
+            className="text-[clamp(32px,4vw,52px)] font-semibold leading-[1.08] tracking-[-0.04em] text-white"
             style={{ fontFamily: "var(--font-display)" }}
           >
             Seus dados protegidos em cada camada
@@ -71,7 +63,7 @@ export default function TrustSection() {
           {pillars.map((p, i) => (
             <motion.div
               key={p.title}
-              className="rounded-xl p-6 bg-white/[0.04] border border-white/10"
+              className="rounded-[28px] bg-white/[0.06] p-7"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
