@@ -35,7 +35,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "A maioria dos sistemas entrega uma tela vazia e um manual de 40 páginas. Na Lumia, o próprio produto guia a configuração inicial — a clínica sai do zero para operando sem depender de um técnico ao lado.",
-        videoKey: "treinos/servicos",
+        videoKey: "demos/cadastro",
       },
       {
         id: "painel",
@@ -50,7 +50,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Dá pra sentir o pulso da clínica batendo o olho numa tela só — sem esperar o fechamento do mês pra saber se o dia foi bom.",
-        videoKey: "treinos/paineis",
+        videoKey: "demos/painel",
       },
       {
         id: "agenda",
@@ -76,7 +76,7 @@ export const featureCategories: FeatureCategory[] = [
           "Horários de trabalho por dia da semana com início, fim e pausa",
           "Histórico de status de cada agendamento",
         ],
-        videoKey: "treinos/agenda",
+        videoKey: "demos/agenda",
       },
       {
         id: "atendimento",
@@ -101,7 +101,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Elimina o papel e garante validade jurídica. O cliente assina na hora, o contrato fica arquivado digitalmente e o profissional não gerencia arquivos físicos. Se o atendimento vier agendado, os dados do cliente e do procedimento já vêm pré-preenchidos.",
-        videoKey: "treinos/atendimento",
+        videoKey: "demos/atendimento",
       },
       {
         id: "escutaativa",
@@ -117,7 +117,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Anotar durante a consulta tira atenção do paciente, e depois ninguém lembra os detalhes exatos do que foi combinado. Com a Lumia ouvindo e transcrevendo, o profissional conversa livre — e o relatório sai pronto sozinho.",
-        videoKey: "treinos/consulta",
+        videoKey: "demos/escuta",
       },
       {
         id: "estoque",
@@ -139,7 +139,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Sem controle de estoque, a clínica fica sem insumos no meio do atendimento ou compra mais do que precisa. A Lumia conecta o que foi usado em cada atendimento com o saldo de estoque, sem lançamento manual.",
-        videoKey: "treinos/estoque",
+        videoKey: "demos/estoque",
       },
       {
         id: "pacotes",
@@ -156,7 +156,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Pacotes padronizados agilizam a venda — em vez de selecionar cada procedimento individualmente, o atendente escolhe o pacote e todos os itens já entram com as quantidades certas. O preço sugerido serve de referência, mas pode ser ajustado na venda.",
-        videoKey: "treinos/pacotes",
+        videoKey: "demos/pacotes",
       },
     ],
   },
@@ -191,7 +191,7 @@ export const featureCategories: FeatureCategory[] = [
           "Origens das oportunidades para análise de canal",
           "Data de última interação para identificar leads frios",
         ],
-        videoKey: "treinos/funil",
+        videoKey: "demos/funil",
       },
       {
         id: "checkpoints",
@@ -207,7 +207,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Cada clínica fecha venda de um jeito — funil engessado força a operação a se adaptar ao sistema. Na Lumia é o contrário: você desenha as etapas do seu processo comercial, e o funil segue o seu fluxo.",
-        videoKey: "treinos/funil-etapas",
+        videoKey: "demos/checkpoints",
       },
       {
         id: "conversas",
@@ -223,7 +223,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Sem isso, o atendente responde no celular pessoal ou no WhatsApp Web, e a conversa não fica ligada à oportunidade nem visível para o resto da equipe. Com o CRM e o WhatsApp no mesmo lugar, qualquer pessoa assume a conversa com o histórico completo à vista.",
-        videoKey: "treinos/funil",
+        videoKey: "demos/funil",
       },
       {
         id: "vendas",
@@ -249,7 +249,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "O profissional não anota na planilha, não cria sessões na mão nem lembra de gerar o contrato — a Lumia faz tudo ao finalizar a venda. O dashboard mostra em tempo real quanto a clínica vendeu e qual é a tendência.",
-        videoKey: "treinos/vendas",
+        videoKey: "demos/venda",
       },
       {
         id: "contratos",
@@ -266,7 +266,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Contratos físicos somem, não têm validade jurídica robusta e exigem impressora. Com a Lumia, o contrato é gerado automaticamente com os dados da venda, enviado por link e assinado digitalmente com validade legal.",
-        videoKey: "treinos/contratos",
+        videoKey: "demos/contratos",
       },
     ],
   },
@@ -300,7 +300,7 @@ export const featureCategories: FeatureCategory[] = [
           "Sessões com status por venda/pacote",
           "Protocolos de tratamento com dosagem e evolução",
         ],
-        videoKey: "treinos/clientes",
+        videoKey: "demos/clientes",
       },
       {
         id: "fichas",
@@ -319,7 +319,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Anamneses em papel são perdidas e difíceis de consultar. Com a Lumia, o histórico clínico está no perfil digital, acessível por qualquer profissional autorizado antes do atendimento. Templates reutilizáveis evitam recriar formulários toda vez.",
-        videoKey: "treinos/fichas",
+        videoKey: "demos/fichas",
       },
     ],
   },
@@ -353,7 +353,7 @@ export const featureCategories: FeatureCategory[] = [
           "Antecipações com taxas discriminadas",
           "DRE consolidado por período",
         ],
-        videoKey: "financeiro",
+        videoKey: "demos/financeiro",
       },
       {
         id: "relatorios",
@@ -370,7 +370,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "A maioria das clínicas não sabe seu LTV, não mede CAC e descobre o resultado só no fim do mês. Com a Lumia, esses dados estão sempre atualizados e acessíveis.",
-        videoKey: "relatorios",
+        videoKey: "demos/relatorios",
       },
       {
         id: "marketing",
@@ -389,7 +389,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Comunicação manual não escala. Com automações, a clínica confirma agendamentos, parabeniza clientes, coleta NPS e avisa sobre pacotes perto do vencimento — tudo sem intervenção humana. O sistema evita duplicatas (cada cliente recebe cada mensagem uma única vez por evento).",
-        videoKey: "marketing",
+        videoKey: "demos/marketing",
       },
       {
         id: "integracoes",
@@ -404,7 +404,7 @@ export const featureCategories: FeatureCategory[] = [
         ],
         whyMatters:
           "Sem integração, o lead do anúncio fica preso no gerenciador de anúncios ou numa planilha exportada manualmente — e esfria antes de alguém ver. Conectado, o lead vira oportunidade no funil no mesmo instante em que o formulário é enviado.",
-        videoKey: "treinos/meta-leads",
+        videoKey: "demos/integracoes",
       },
     ],
   },
