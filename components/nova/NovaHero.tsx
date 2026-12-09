@@ -172,7 +172,12 @@ export default function NovaHero({ anuncio = false }: { anuncio?: boolean }) {
 // (v3, v4...) para o navegador não reaproveitar o antigo do cache.
 // A foto (1º quadro do vídeo) fica por baixo: aparece enquanto o vídeo carrega
 // e é o que fica para quem prefere menos movimento.
+// O vídeo só fica visível depois de realmente tocar: quando o iPhone bloqueia o
+// autoplay (Modo Pouca Energia, navegador do Instagram), ele desenha um botão de
+// play sobre o vídeo. Invisível, sobra só a foto.
 function CenaFundo() {
+  const [tocando, setTocando] = useState(false);
+
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0">
       {/* ampliado a partir do topo: a cama desce para a base e sobra céu para o texto */}
@@ -189,7 +194,11 @@ function CenaFundo() {
           />
         </picture>
         <video
-          className="absolute inset-0 h-full w-full object-cover object-[65%_100%] motion-reduce:hidden sm:object-[50%_70%]"
+          className={`absolute inset-0 h-full w-full object-cover object-[65%_100%] motion-reduce:hidden sm:object-[50%_70%] ${tocando ? "opacity-100" : "opacity-0"}`}
+          // timeupdate se repete enquanto toca: pega mesmo se o vídeo começar antes de o React hidratar
+          onTimeUpdate={(e) => {
+            if (!e.currentTarget.paused) setTocando(true);
+          }}
           autoPlay
           muted
           loop
