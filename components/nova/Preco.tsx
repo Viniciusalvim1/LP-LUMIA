@@ -26,6 +26,8 @@ const INCLUSO = ["14 dias grátis, sem cartão", "1 número de WhatsApp incluso"
 export default function Preco() {
   return (
     <section id="precos" className="scroll-mt-24 px-3 pb-24 sm:px-4 sm:pb-32" style={{ fontFamily: "var(--font-display)" }}>
+      {/* navbar, rodapé e links antigos apontam para /#planos */}
+      <span id="planos" aria-hidden="true" className="block scroll-mt-24" />
       <div className="mx-auto max-w-[1600px]">
         <SectionHead title={<>Menos que um café por dia</>}>
           Um preço fechado por clínica, sem cobrar por profissional. Comece pelo CRM ou já vá de sistema completo.
