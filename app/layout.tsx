@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     locale: "pt_BR",
     url: site.url,
     siteName: "Lumia",
-    images: [{ url: "/opengraph-image.png", width: 1731, height: 909, alt: "Lumia" }],
+    images: [{ url: "/opengraph-image.png", width: 1200, height: 630, alt: "Lumia: o sistema de gestão para clínicas de estética" }],
   },
   twitter: {
     card: "summary_large_image",
