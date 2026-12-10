@@ -7,7 +7,7 @@ const PASSOS = [
   {
     quando: "Hoje",
     titulo: "Crie sua conta",
-    texto: "Sem cartão de crédito. Você tem 14 dias para usar tudo, com a equipe toda.",
+    texto: "Sem cartão de crédito. Você tem 7 dias para usar tudo, com a equipe toda.",
   },
   {
     quando: "Em até 2 horas",

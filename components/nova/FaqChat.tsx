@@ -21,7 +21,7 @@ const FAQ = [
   },
   {
     p: "Pago alguma taxa para começar?",
-    r: "Não. Não tem taxa de implantação e o teste de 14 dias não pede cartão.",
+    r: "Não. Não tem taxa de implantação e o teste de 7 dias não pede cartão.",
   },
   {
     p: "Para usar o Lumia Checkout preciso trocar de maquininha?",
@@ -41,7 +41,7 @@ const FAQ = [
   },
   {
     p: "Como funciona o teste grátis?",
-    r: "Você cria a conta, usa todos os módulos por 14 dias e decide depois. Se não fizer sentido, é só não assinar.",
+    r: "Você cria a conta, usa todos os módulos por 7 dias e decide depois. Se não fizer sentido, é só não assinar.",
   },
 ];
 

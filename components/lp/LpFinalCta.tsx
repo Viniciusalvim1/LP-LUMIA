@@ -40,7 +40,7 @@ export default function LpFinalCta() {
           viewport={{ once: true }}
           transition={{ delay: 0.1, duration: 0.5 }}
         >
-          São 14 dias grátis, sem cartão e sem compromisso. Se em duas semanas
+          São 7 dias grátis, sem cartão e sem compromisso. Se em uma semana
           a Lumia não tiver mostrado onde está o seu dinheiro, você simplesmente
           não continua.
         </motion.p>

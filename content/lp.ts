@@ -18,7 +18,7 @@ export const lpHero = {
   },
   subheadline:
     "Agenda, pacientes, pacotes, vendas, financeiro, estoque e relatórios conectados em um único sistema feito para clínicas de estética.",
-  microcopy: "14 dias grátis · Sem cartão · Implantação assistida · Cancele quando quiser",
+  microcopy: "7 dias grátis · Sem cartão · Implantação assistida · Cancele quando quiser",
 };
 
 // ── Prova em números ─────────────────────────────────────────
@@ -482,7 +482,7 @@ export const lpBonus = {
 // ── Garantia / reversão de risco ─────────────────────────────
 export const lpGuaranteeItems = [
   {
-    title: "14 dias grátis, sem cartão de crédito",
+    title: "7 dias grátis, sem cartão de crédito",
     body: "Você testa a plataforma inteira com os dados da sua clínica antes de informar qualquer meio de pagamento. Se não fizer sentido, é só não continuar.",
   },
   {
@@ -519,7 +519,7 @@ export const lpFaqs = [
   },
   {
     q: "Preciso de cartão de crédito para começar o teste?",
-    a: "Não. Os 14 dias são liberados sem cartão. Você só informa pagamento se decidir continuar depois do período.",
+    a: "Não. Os 7 dias são liberados sem cartão. Você só informa pagamento se decidir continuar depois do período.",
   },
   {
     q: "Funciona no celular?",

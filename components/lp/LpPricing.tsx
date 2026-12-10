@@ -143,7 +143,7 @@ export default function LpPricing() {
                 className="text-[12px] text-white/35 mt-4"
                 style={{ fontFamily: "var(--font-display)" }}
               >
-                14 dias grátis · sem cartão de crédito
+                7 dias grátis · sem cartão de crédito
               </p>
             </div>
           </div>

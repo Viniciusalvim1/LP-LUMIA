@@ -21,7 +21,7 @@ const PLANOS = [
   },
 ];
 
-const INCLUSO = ["14 dias grátis, sem cartão", "1 número de WhatsApp incluso","Sem taxa de implantação", "Sem fidelidade"];
+const INCLUSO = ["7 dias grátis, sem cartão", "1 número de WhatsApp incluso","Sem taxa de implantação", "Sem fidelidade"];
 
 export default function Preco() {
   return (
@@ -53,7 +53,7 @@ export default function Preco() {
             </ul>
             <div className="flex flex-wrap gap-3">
               <a href={SIGNUP_URL} data-local="nova-preco" className="rounded-full bg-[#4CB794] px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-[#43a584]">
-                Testar 14 dias grátis
+                Testar 7 dias grátis
               </a>
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" data-local="nova-preco" className="rounded-full bg-white/10 px-6 py-3.5 text-[15px] font-semibold text-white transition hover:bg-white/15">
                 Tirar dúvidas

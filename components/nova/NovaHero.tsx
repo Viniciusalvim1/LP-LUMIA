@@ -113,7 +113,7 @@ export default function NovaHero({ anuncio = false }: { anuncio?: boolean }) {
                   {seta}
                 </a>
                 <a href={SIGNUP_URL} target="_blank" rel="noopener noreferrer" data-local={local} className={botaoVidro}>
-                  Testar grátis por 14 dias
+                  Testar grátis por 7 dias
                 </a>
               </>
             ) : (
@@ -134,7 +134,7 @@ export default function NovaHero({ anuncio = false }: { anuncio?: boolean }) {
               <Check /> A partir de R$ 149,90/mês
             </li>
             <li className="flex items-center gap-2">
-              <Check /> 14 dias grátis, sem fidelidade
+              <Check /> 7 dias grátis, sem fidelidade
             </li>
             <li className="flex items-center gap-2">
               <Check /> +100 clínicas ativas

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   // O root layout já aplica o template "%s | Lumia" — não repetir aqui.
   title: "Sistema de gestão para clínicas de estética",
   description:
-    "Agenda que confirma sozinha, contrato assinado pelo celular e o lucro real de cada procedimento na tela. Teste a Lumia por 14 dias, sem cartão de crédito.",
+    "Agenda que confirma sozinha, contrato assinado pelo celular e o lucro real de cada procedimento na tela. Teste a Lumia por 7 dias, sem cartão de crédito.",
   alternates: { canonical: "/sistema-para-clinica-de-estetica" },
   // Página de tráfego pago: fora do índice para não competir com a home
   // pelas mesmas palavras-chave nem canibalizar o orgânico.
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "O sistema que faz a sua clínica funcionar sem você apagar incêndio",
     description:
-      "Agenda, pacientes, vendas, financeiro e IA em um lugar só. 14 dias grátis, sem cartão de crédito.",
+      "Agenda, pacientes, vendas, financeiro e IA em um lugar só. 7 dias grátis, sem cartão de crédito.",
     type: "website",
     locale: "pt_BR",
     siteName: "Lumia",

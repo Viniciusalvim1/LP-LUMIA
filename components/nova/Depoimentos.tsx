@@ -7,7 +7,9 @@ import SectionHead from "./SectionHead";
 // Seção 6: depoimentos em formato de stories (9:16), toque para ouvir.
 const BLOB = "https://p5baoahwu1dipoiy.public.blob.vercel-storage.com";
 
-const STORIES = [
+export type StoryDepoimento = { nome: string; papel: string; frase: string; src: string; poster: string };
+
+const STORIES: StoryDepoimento[] = [
   {
     nome: "Dra. Franciene",
     papel: "Clínica Essence",
@@ -32,18 +34,24 @@ const STORIES = [
   },
 ];
 
-export default function Depoimentos() {
+export default function Depoimentos({
+  stories = STORIES,
+  titulo = <>Quem troca não volta pra planilha</>,
+  texto = "Donas de clínica contando, com as próprias palavras, como ficou a rotina depois da Lumia. Toque para ouvir.",
+}: {
+  stories?: StoryDepoimento[];
+  titulo?: React.ReactNode;
+  texto?: React.ReactNode;
+} = {}) {
   const [tocando, setTocando] = useState<number | null>(null);
 
   return (
     <section id="depoimentos" className="scroll-mt-24 px-3 pb-24 sm:px-4 sm:pb-32" style={{ fontFamily: "var(--font-display)" }}>
       <div className="mx-auto max-w-[1600px]">
-        <SectionHead title={<>Quem troca não volta pra planilha</>}>
-          Donas de clínica contando, com as próprias palavras, como ficou a rotina depois da Lumia. Toque para ouvir.
-        </SectionHead>
+        <SectionHead title={titulo}>{texto}</SectionHead>
 
         <ul className="-mx-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 lg:mx-auto lg:grid lg:max-w-[1080px] lg:grid-cols-3 lg:overflow-visible">
-          {STORIES.map((s, i) => (
+          {stories.map((s, i) => (
             <li key={s.nome} className="w-[78%] shrink-0 snap-center sm:w-[46%] lg:w-auto">
               <Story s={s} ativo={tocando === i} onPlay={() => setTocando(i)} onStop={() => setTocando((t) => (t === i ? null : t))} />
             </li>
@@ -60,7 +68,7 @@ function Story({
   onPlay,
   onStop,
 }: {
-  s: (typeof STORIES)[number];
+  s: StoryDepoimento;
   ativo: boolean;
   onPlay: () => void;
   onStop: () => void;
