@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import OpenAIPixel from "@/components/OpenAIPixel";
 import RefAfiliado from "@/components/RefAfiliado";
 import RastreioSite from "@/components/RastreioSite";
+import Contentsquare from "@/components/Contentsquare";
 import { GoogleTagManager } from "@next/third-parties/google";
 
 const GTM_ID = "GTM-KX3X5W3S";
@@ -99,6 +100,7 @@ export default function RootLayout({
         <JsonLd />
         <RefAfiliado />
         <RastreioSite />
+        <Contentsquare />
         <noscript>
           <iframe
             src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
