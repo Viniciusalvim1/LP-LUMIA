@@ -47,12 +47,17 @@ export const site = {
   // Avaliações: só preencha se forem REAIS. Schema de rating falso viola
   // diretrizes e pode gerar penalização. Deixe como null até ter dados.
   rating: null as null | { value: string; count: string },
+  // Outros nomes pelos quais a marca é buscada. Entram no schema
+  // (alternateName) para o Google ligar todas as buscas à mesma empresa.
+  alternateNames: ["Lumia CRM", "Lumia Clin", "Sistema Lumia", "lumiaclin.com.br"],
+  // Perfis oficiais. Precisam ser os mesmos links do rodapé: o Google usa
+  // sameAs para confirmar que esses perfis e o site são da mesma marca.
   social: {
-    instagram: "https://instagram.com/lumiacrm",
-    linkedin: "https://www.linkedin.com/company/lumiacrm",
+    instagram: "https://www.instagram.com/lumiaclin",
+    linkedin: "https://www.linkedin.com/company/lumiaclin",
   },
   sameAs: [
-    "https://instagram.com/lumiacrm",
-    "https://www.linkedin.com/company/lumiacrm",
+    "https://www.instagram.com/lumiaclin",
+    "https://www.linkedin.com/company/lumiaclin",
   ],
 } as const;

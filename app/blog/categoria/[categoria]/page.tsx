@@ -23,11 +23,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { categoria } = await params;
   const category = CATEGORY_SLUG[categoria];
-  if (!category) return { title: "Categoria não encontrada — Blog Lumia" };
+  if (!category) return { title: { absolute: "Categoria não encontrada | Blog Lumia" } };
 
   const url = `${site.url}/blog/categoria/${categoria}`;
   return {
-    title: `${category} para Clínicas de Estética — Blog Lumia`,
+    title: { absolute: `${category} para clínicas de estética | Blog Lumia` },
     description: CATEGORY_DESCRIPTION[category],
     alternates: { canonical: url },
     openGraph: {

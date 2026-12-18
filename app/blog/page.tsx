@@ -6,9 +6,10 @@ import { getPosts } from "@/lib/blog";
 export const revalidate = 300;
 
 export const metadata: Metadata = {
-  title: "Blog Lumia — Conteúdo para sua clínica crescer",
+  title: { absolute: "Blog Lumia: conteúdo para sua clínica de estética crescer" },
   description:
     "Gestão, marketing, vendas e atendimento para clínicas de estética. Estratégias práticas para sua clínica crescer com organização.",
+  alternates: { canonical: "/blog" },
 };
 
 export default async function BlogPage() {

@@ -7,9 +7,10 @@ import { PageHero, PageShell } from "@/components/site/ui";
 import { featureCategories, allFeatures } from "@/content/features";
 
 export const metadata: Metadata = {
-  title: "Funcionalidades — Lumia CRM para Clínicas de Estética",
+  title: { absolute: "Funcionalidades da Lumia: CRM para clínicas de estética" },
   description:
     "Conheça em detalhe tudo que o Lumia faz: agenda, funil de vendas, vendas, financeiro, clientes 360º, atendimento com assinatura digital, automações e relatórios.",
+  alternates: { canonical: "/funcionalidades" },
 };
 
 export default function FuncionalidadesPage() {

@@ -47,11 +47,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  if (!post) return { title: "Post não encontrado — Lumia" };
+  if (!post) return { title: { absolute: "Post não encontrado | Lumia" } };
   const url = `${site.url}/blog/${slug}`;
   const coverUrl = post.cover ? new URL(post.cover, site.url).toString() : site.logo;
   return {
-    title: `${post.title} — Blog Lumia`,
+    title: { absolute: `${post.title} | Blog Lumia` },
     description: post.excerpt,
     alternates: { canonical: url },
     openGraph: {

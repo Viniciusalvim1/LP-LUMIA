@@ -7,13 +7,18 @@ import { guias } from "@/content/conteudo/guias";
 import { modelos } from "@/content/conteudo/modelos";
 import { temas } from "@/content/conteudo/temas";
 
-export const revalidate = 3600;
+// Gerado a cada pedido. Com revalidate o sitemap ficou dias sem atualizar na
+// Vercel e os posts novos não entravam; o Google pede pouco este arquivo,
+// então gerar na hora custa uma consulta e garante que todo post publicado
+// apareça.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/`,                lastModified: now, changeFrequency: "weekly",  priority: 1 },
+    { url: `${SITE_URL}/sobre`,           lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/afiliados`,       lastModified: now, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/funcionalidades`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/blog`,            lastModified: now, changeFrequency: "weekly",  priority: 0.8 },
