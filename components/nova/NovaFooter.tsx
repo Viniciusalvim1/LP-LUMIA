@@ -26,6 +26,7 @@ const COLS = [
   {
     title: "Empresa",
     links: [
+      { label: "Sobre a Lumia", href: "/sobre" },
       { label: "Afiliados", href: "/afiliados" },
     ],
   },

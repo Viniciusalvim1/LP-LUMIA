@@ -47,7 +47,6 @@ export const metadata: Metadata = {
   authors: [{ name: "Lumia" }],
   creator: "Lumia",
   publisher: "Lumia",
-  alternates: { canonical: "/" },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

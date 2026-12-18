@@ -5,6 +5,7 @@ import { company } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Termos de Uso",
   description: "Condições gerais para utilização do site e dos serviços da Lumia.",
+  alternates: { canonical: "/termos" },
 };
 
 const sections: LegalSection[] = [

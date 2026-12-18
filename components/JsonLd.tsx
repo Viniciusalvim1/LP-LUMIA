@@ -1,5 +1,4 @@
 import { site, company } from "@/lib/site";
-import { faqs } from "@/content/faq";
 
 // Structured data (Schema.org) — ajuda motores de busca e de IA
 // (Google, Perplexity, ChatGPT, Gemini) a entenderem o que é a Lumia.
@@ -7,7 +6,10 @@ export default function JsonLd() {
   const organization = {
     "@type": "Organization",
     "@id": `${site.url}/#organization`,
-    name: site.legalName,
+    // name é a marca (o que as pessoas buscam); a razão social fica em legalName
+    name: site.name,
+    legalName: site.legalName,
+    alternateName: site.alternateNames,
     url: site.url,
     logo: site.logo,
     email: site.email,
@@ -28,7 +30,9 @@ export default function JsonLd() {
     "@type": "WebSite",
     "@id": `${site.url}/#website`,
     url: site.url,
+    // nome do site que o Google mostra no resultado ("Lumia" e não o domínio)
     name: site.name,
+    alternateName: site.alternateNames,
     inLanguage: "pt-BR",
     publisher: { "@id": `${site.url}/#organization` },
   };
@@ -69,21 +73,11 @@ export default function JsonLd() {
       : {}),
   };
 
-  const faqPage = {
-    "@type": "FAQPage",
-    "@id": `${site.url}/#faq`,
-    mainEntity: faqs.map((f) => ({
-      "@type": "Question",
-      name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a },
-    })),
-  };
-
   const localBusiness = {
     "@type": ["LocalBusiness", "SoftwareApplication"],
     "@id": `${site.url}/#local`,
     name: "Lumia",
-    alternateName: "Lumia CRM",
+    alternateName: site.alternateNames,
     description: "Sistema de gestão all-in-one para clínicas de estética, laser e emagrecimento. Agenda, CRM, financeiro, marketing e IA em um só lugar.",
     url: site.url,
     telephone: "+5531983165920",
@@ -130,7 +124,9 @@ export default function JsonLd() {
 
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [organization, website, software, faqPage, localBusiness],
+    // O FAQPage fica só na home (HomeFaqJsonLd): repetido em toda página, ele
+    // duplica o FAQPage dos posts do blog e o Google acusa erro.
+    "@graph": [organization, website, software, localBusiness],
   };
 
   return (

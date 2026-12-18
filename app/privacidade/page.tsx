@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Política de Privacidade",
   description:
     "Saiba como a Lumia coleta, usa, armazena e protege os seus dados pessoais.",
+  alternates: { canonical: "/privacidade" },
 };
 
 const sections: LegalSection[] = [
