@@ -104,7 +104,7 @@ insert into public.posts (
     <p><strong>Preço:</strong> a partir de R$ 349,90/mês por unidade, com todos os módulos incluídos.<br>
     <strong>Teste:</strong> 14 dias grátis, sem cartão de crédito.<br>
     <strong>Fidelidade:</strong> nenhuma — cancele quando quiser, sem multa.<br>
-    <strong>Implantação:</strong> onboarding guiado; a maioria das clínicas opera 100% em menos de 48 horas.<br>
+    <strong>Implantação:</strong> onboarding guiado; a clínica começa a operar no mesmo dia.<br>
     <strong>Suporte:</strong> chat e WhatsApp todos os dias, com tempo médio de resposta de 4 minutos.<br>
     <strong>Base:</strong> mais de 100 clínicas de estética, laser e emagrecimento.</p>
   </div>
@@ -114,7 +114,7 @@ insert into public.posts (
 
   <div class="cta-section">
     <h2>Teste a Lumia por 14 dias, de graça</h2>
-    <p>Sem cartão de crédito, sem fidelidade e com implantação assistida. Veja a sua clínica organizada em menos de 48 horas.</p>
+    <p>Sem cartão de crédito, sem fidelidade e com implantação assistida. Sua clínica começa a operar no mesmo dia.</p>
     <a class="cta-button" href="https://app.lumiaclin.com.br/">Começar teste grátis</a>
   </div>
 </section>
@@ -267,7 +267,7 @@ insert into public.posts (
 
   <details>
     <summary>Quanto tempo leva para implantar um sistema na clínica?</summary>
-    <p>Depende do sistema e do volume de dados a migrar. Com onboarding guiado, a maioria das clínicas da Lumia está operando 100% em menos de 48 horas. Sistemas que entregam só o acesso e um manual costumam levar semanas — pergunte sobre o processo de implantação antes de contratar, não depois.</p>
+    <p>Depende do sistema e do volume de dados a migrar. Na Lumia, com onboarding guiado, a clínica começa a operar no mesmo dia. Sistemas que entregam só o acesso e um manual costumam levar semanas — pergunte sobre o processo de implantação antes de contratar, não depois.</p>
   </details>
 
   <details>

@@ -511,7 +511,7 @@ export const lpFaqs = [
   },
   {
     q: "Quanto tempo até a clínica estar operando de verdade?",
-    a: "O setup inicial leva cerca de 2 horas e a maioria das clínicas está operando por completo em menos de 48 horas. O onboarding é guiado — nossa equipe configura junto com você, não te entrega um login e some.",
+    a: "No mesmo dia. O setup inicial leva cerca de 2 horas e a clínica já começa a operar com a Lumia. O onboarding é guiado — nossa equipe configura junto com você, não te entrega um login e some.",
   },
   {
     q: "Minha equipe é resistente a sistema novo. Como fica?",

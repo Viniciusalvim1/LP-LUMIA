@@ -18,8 +18,8 @@ export const faqs: FaqItem[] = [
     a: "Não é obrigatório, mas nossa equipe oferece suporte completo para importação dos seus contatos, histórico de agendamentos e dados financeiros. O processo é simples e feito junto com um especialista.",
   },
   {
-    q: "Quanto tempo leva para minha clínica estar 100% operando no Lumia?",
-    a: "A maioria das clínicas está operando totalmente em menos de 48 horas. Oferecemos onboarding guiado com um especialista que configura tudo junto com você.",
+    q: "Quanto tempo leva para minha clínica começar a operar no Lumia?",
+    a: "A clínica começa a operar no mesmo dia. Oferecemos onboarding guiado com um especialista que configura tudo junto com você.",
   },
   {
     q: "O Lumia se integra com WhatsApp?",

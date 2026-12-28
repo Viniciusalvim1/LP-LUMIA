@@ -15,9 +15,9 @@ const PASSOS = [
     texto: "Numa chamada com um especialista: serviços, profissionais, agenda e o seu WhatsApp conectado.",
   },
   {
-    quando: "Na primeira semana",
-    titulo: "Clínica rodando na Lumia",
-    texto: "Migramos seus pacientes, histórico e agenda. A equipe aprende na Lumia Academy, no ritmo dela.",
+    quando: "No mesmo dia",
+    titulo: "A clínica começa a operar",
+    texto: "A migração dos pacientes, do histórico e da agenda fica por nossa conta. A equipe aprende na Lumia Academy, no ritmo dela.",
   },
 ];
 

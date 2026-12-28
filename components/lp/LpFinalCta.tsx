@@ -9,7 +9,7 @@ import LpDemoCta from "./LpDemoCta";
 const STEPS = [
   { n: "1", label: "Você cria a conta", detail: "Leva menos de um minuto, sem cartão." },
   { n: "2", label: "A gente configura junto", detail: "Serviços, pacotes, equipe e agenda." },
-  { n: "3", label: "A clínica roda", detail: "Em até 48 horas, com a base migrada." },
+  { n: "3", label: "A clínica roda", detail: "Começa a operar no mesmo dia. A migração é por nossa conta." },
 ];
 
 export default function LpFinalCta() {
