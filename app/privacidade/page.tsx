@@ -43,6 +43,31 @@ const sections: LegalSection[] = [
     ],
   },
   {
+    heading: "Dados tratados no sistema da clínica (site e aplicativo)",
+    body: [
+      "Quem usa o sistema da Lumia (pelo navegador ou pelo aplicativo para iPhone) são as clínicas clientes e suas equipes. Guardamos os dados da conta (nome, e-mail, telefone, CPF ou CNPJ para faturamento e senha protegida) e os dados que a própria clínica registra: clientes, agendamentos, vendas, pagamentos, fichas, prontuários, fotos, contratos e conversas.",
+      "A clínica é a controladora dos dados dos seus pacientes, e a Lumia é a operadora: tratamos esses dados só para prestar o serviço contratado, conforme as instruções da clínica.",
+      "No aplicativo, se você permitir, também usamos o microfone (para pedidos por voz e gravação de consulta) e as notificações do aparelho. Não usamos dados do aplicativo para publicidade nem rastreamos você em apps ou sites de terceiros.",
+    ],
+  },
+  {
+    heading: "Inteligência artificial (OpenAI)",
+    body: [
+      "Os recursos de IA da Lumia (Lumia AI por texto e por voz, barra da IA, cadastro inicial por conversa, transcrição e relatório de consulta, chat de suporte e agentes de atendimento no WhatsApp) usam a OpenAI, L.L.C., empresa dos Estados Unidos.",
+      "Para gerar a resposta, enviamos à OpenAI: o que a pessoa digita ou fala para a IA (o áudio é transformado em texto), os dados da clínica necessários para aquela resposta (por exemplo, nomes e telefones de clientes, agendamentos, vendas, serviços e valores), o áudio da consulta quando a gravação é usada e as imagens anexadas.",
+      "Nada é enviado à IA sem permissão: antes do primeiro uso, o sistema mostra o que será enviado e para quem, e pede a autorização da pessoa. A permissão pode ser retirada a qualquer momento em IA e privacidade (no aplicativo, em Menu, Conta; no computador, no botão Ajuda). Sem a permissão, os recursos de IA ficam desligados para aquela pessoa.",
+      "Pelas regras da OpenAI para empresas, os dados enviados pela API não são usados para treinar os modelos dela e ficam guardados por no máximo 30 dias, apenas para segurança e prevenção de abuso.",
+    ],
+  },
+  {
+    heading: "Com quem compartilhamos dados",
+    body: [
+      "Usamos fornecedores para operar o serviço, cada um só com os dados de que precisa: Supabase (banco de dados, login e arquivos), Vercel (hospedagem), OpenAI (inteligência artificial), Meta (mensagens de WhatsApp que a clínica envia aos próprios clientes), NetCred, AbacatePay e Stripe (pagamentos), eNotas (notas fiscais), Google (sincronização opcional com o Google Agenda) e Apple (notificações do aplicativo).",
+      "Esses fornecedores tratam os dados em nosso nome, sob contratos que exigem confidencialidade e medidas de segurança iguais ou equivalentes às descritas nesta política e na LGPD. Alguns ficam fora do Brasil; nesses casos, a transferência segue o que a LGPD permite para a execução do contrato.",
+      "Não vendemos dados pessoais.",
+    ],
+  },
+  {
     heading: "Armazenamento e segurança",
     body: [
       "Adotamos medidas técnicas e organizacionais razoáveis para proteger seus dados contra acesso não autorizado, perda ou alteração. Os dados são armazenados em servidores de provedores que seguem padrões reconhecidos de segurança.",
@@ -68,7 +93,7 @@ export default function PrivacidadePage() {
   return (
     <LegalLayout
       title="Política de Privacidade"
-      updatedAt="20 de julho de 2026"
+      updatedAt="29 de dezembro de 2026"
       intro="Esta Política de Privacidade descreve como a Lumia coleta, utiliza, armazena e protege as informações dos visitantes e usuários dos seus serviços. Ao utilizar nosso site, você concorda com as práticas aqui descritas."
       sections={sections}
     />
